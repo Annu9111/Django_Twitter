@@ -1,0 +1,80 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    All Tweets
+{% endblock title %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>All Tweets</h2>
+
+    <a href="{% url 'tweet_create' %}"
+       class="btn btn-primary">
+        + Create Tweet
+    </a>
+
+</div>
+
+<div class="row">
+
+    {% for tweet in tweets %}
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    {{ tweet.user }}
+                </h5>
+
+                <p class="card-text">
+                    {{ tweet }}
+                </p>
+
+                <small class="text-secondary">
+                    {{ tweet.created_at }}
+                </small>
+
+                <hr>
+
+                <a href="{% url 'tweet_edit' tweet.id %}"
+                   class="btn btn-outline-warning btn-sm">
+                    Edit
+                </a>
+
+                <a href="{% url 'tweet_delete' tweet.id %}"
+                   class="btn btn-outline-danger btn-sm">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="col-12 text-center mt-5">
+
+        <h4>No tweets yet!</h4>
+
+        <p>Be the first person to create a tweet.</p>
+
+        <a href="{% url 'tweet_create' %}"
+           class="btn btn-primary">
+            Create Your First Tweet
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock content %}
