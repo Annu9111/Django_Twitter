@@ -1,0 +1,146 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Join Tweetbar
+{% endblock title %}
+
+{% block content %}
+
+<style>
+    .auth-wrapper {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 15px;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 480px;
+        padding: 38px;
+        border-radius: 25px;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.15);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        color: white;
+    }
+
+    .auth-card h2 {
+        font-weight: 800;
+        background: linear-gradient(90deg,#a78bfa,#ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .auth-card input {
+        width: 100%;
+        padding: 12px 15px;
+        margin-top: 7px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        border: 1px solid #555;
+        background: rgba(255,255,255,0.08);
+        color: white;
+    }
+
+    .auth-card input:focus {
+        outline: none;
+        border-color: #a78bfa;
+        box-shadow: 0 0 10px rgba(167,139,250,0.3);
+    }
+
+    .auth-card label {
+        font-weight: 600;
+    }
+
+    .auth-btn {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg,#6366f1,#c026d3);
+        color: white;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .auth-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(192,38,211,0.4);
+    }
+
+    .auth-link {
+        color: #c4b5fd;
+        text-decoration: none;
+    }
+
+    .auth-link:hover {
+        color: #ec4899;
+    }
+
+    .errorlist {
+        color: #fca5a5;
+        font-size: 13px;
+        padding-left: 18px;
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <div class="text-center mb-4">
+            <h2 class="display-6">Join Tweetbar ✨</h2>
+            <p class="text-secondary">
+                Create an account and start sharing your world.
+            </p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <label>{{ field.label }}</label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="text-secondary d-block mb-2">
+                        {{ field.help_text|safe }}
+                    </small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="text-danger small">{{ error }}</p>
+                {% endfor %}
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="auth-btn mt-3">
+                Create Account 🚀
+            </button>
+
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already have an account?
+            <a href="{% url 'login' %}" class="auth-link">
+                Login here
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock content %}

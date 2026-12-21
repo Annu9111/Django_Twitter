@@ -1,0 +1,126 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Login | Tweetbar
+{% endblock title %}
+
+{% block content %}
+
+<style>
+    .auth-wrapper {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 15px;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 40px;
+        border-radius: 25px;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.15);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        color: white;
+    }
+
+    .auth-card h2 {
+        font-weight: 800;
+        background: linear-gradient(90deg,#a78bfa,#ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .auth-card input {
+        width: 100%;
+        padding: 13px;
+        margin-top: 8px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        border: 1px solid #555;
+        background: rgba(255,255,255,0.08);
+        color: white;
+    }
+
+    .auth-card input:focus {
+        outline: none;
+        border-color: #a78bfa;
+    }
+
+    .auth-btn {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg,#6366f1,#c026d3);
+        color: white;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .auth-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(192,38,211,0.4);
+    }
+
+    .auth-link {
+        color: #c4b5fd;
+        text-decoration: none;
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <div class="text-center mb-4">
+            <h2 class="display-6">Welcome Back 👋</h2>
+            <p class="text-secondary">
+                Login to continue your journey.
+            </p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    Invalid username or password.
+                    Please try again.
+                </div>
+            {% endif %}
+
+            <label>Username</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Enter your username"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="submit" class="auth-btn mt-2">
+                Login 🚀
+            </button>
+
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Don't have an account?
+            <a href="{% url 'register' %}" class="auth-link">
+                Register here
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock content %}

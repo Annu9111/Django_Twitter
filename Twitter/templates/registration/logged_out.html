@@ -1,1 +1,92 @@
  
+{% extends "layout.html" %}
+
+{% block title %}
+    Logged Out | Tweetbar
+{% endblock title %}
+
+{% block content %}
+
+<style>
+    .logout-wrapper {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+    }
+
+    .logout-card {
+        max-width: 550px;
+        width: 100%;
+        padding: 55px 35px;
+        text-align: center;
+        color: white;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 25px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .logout-icon {
+        font-size: 65px;
+        margin-bottom: 20px;
+    }
+
+    .logout-card h2 {
+        font-weight: 800;
+        background: linear-gradient(90deg,#a78bfa,#ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .logout-btn {
+        display: inline-block;
+        padding: 13px 30px;
+        margin-top: 20px;
+        border-radius: 30px;
+        background: linear-gradient(135deg,#6366f1,#c026d3);
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .logout-btn:hover {
+        color: white;
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="logout-wrapper">
+
+    <div class="logout-card">
+
+        <div class="logout-icon">👋</div>
+
+        <h2 class="display-5">See You Again!</h2>
+
+        <p class="text-secondary mt-3">
+            You have successfully logged out of Tweetbar.
+        </p>
+
+        <p>
+            Your next great conversation is waiting for you.
+        </p>
+
+        <a href="{% url 'login' %}" class="logout-btn">
+            Login Again →
+        </a>
+
+        <br>
+
+        <a href="{% url 'index' %}"
+           class="text-secondary d-inline-block mt-4">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock content %}
