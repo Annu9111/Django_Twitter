@@ -1,0 +1,49 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Create Tweet
+{% endblock title %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-7">
+
+        <div class="card">
+
+            <div class="card-header">
+                <h3 class="mb-0">Create Your Tweet</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Save Tweet
+                    </button>
+
+                    <a href="{% url 'tweet_list' %}"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}
