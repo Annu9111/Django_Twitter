@@ -131,10 +131,12 @@ http://127.0.0.1:8000/
 📸 Screenshots
 
 🏠 Home Page
-Screenshots/Screenshot_1.png
+
+![Home](Screenshots/Screenshot_1.png)
 
 📝 Tweet Feed
-Screenshot/Screenshot_2.png
+![Feed](Screenshots/Screenshot_2.png)
+
 
 ## 🎯 Project Goal
 
