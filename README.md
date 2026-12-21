@@ -128,11 +128,13 @@ Visit:
 http://127.0.0.1:8000/
 ```
 
-## 📸 Screenshots
+📸 Screenshots
 
-Project screenshots are available in the `Screenshots/` directory.
+🏠 Home Page
+Screenshots/Screenshot_1.png
 
-Add your home page, tweet listing, registration and tweet creation screenshots here.
+📝 Tweet Feed
+Screenshot/Screenshot_2.png
 
 ## 🎯 Project Goal
 
