@@ -7,30 +7,264 @@
 
 {% block content %}
 
-<div class="text-center mt-5">
+<style>
 
-    <h1 class="display-4 fw-bold">
-        Welcome to Tweetbar!
-    </h1>
+/* Animated background */
+body {
+    background: linear-gradient(
+        -45deg,
+        #0f172a,
+        #1e1b4b,
+        #312e81,
+        #111827
+    );
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
 
-    <p class="lead mt-3">
-        Share your thoughts with the world.
-    </p>
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 
-    <div class="mt-4">
+/* Floating glowing circles */
+.bubble {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 10s infinite ease-in-out;
+}
 
-        <a href="{% url 'tweet_list' %}"
-           class="btn btn-primary btn-lg">
-            Explore Tweets
-        </a>
+.bubble1 {
+    width: 200px;
+    height: 200px;
+    background: #6366f1;
+    top: 15%;
+    left: 5%;
+}
 
-        <a href="{% url 'tweet_create' %}"
-           class="btn btn-outline-light btn-lg ms-2">
-            Create Tweet
-        </a>
+.bubble2 {
+    width: 150px;
+    height: 150px;
+    background: #ec4899;
+    bottom: 10%;
+    right: 8%;
+    animation-delay: 2s;
+}
+
+.bubble3 {
+    width: 100px;
+    height: 100px;
+    background: #06b6d4;
+    top: 65%;
+    left: 75%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    50% {
+        transform: translateY(-60px) translateX(30px);
+    }
+}
+
+/* Hero section */
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+/* Glass effect */
+.hero-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 60px 40px;
+    max-width: 850px;
+    width: 100%;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+.hero h1 {
+    color: white;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Description */
+.hero p {
+    color: #d1d5db;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+/* Buttons */
+.hero-btn {
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+}
+
+/* Small label */
+.hero-label {
+    display: inline-block;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.2);
+    border: 1px solid rgba(196, 181, 253, 0.3);
+    border-radius: 30px;
+    padding: 8px 18px;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+/* Features */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 45px;
+}
+
+.feature {
+    color: #e5e7eb;
+    font-size: 0.95rem;
+}
+
+.feature span {
+    color: #a5b4fc;
+    font-size: 1.3rem;
+    margin-right: 5px;
+}
+
+/* Mobile responsive */
+@media (max-width: 576px) {
+    .hero-card {
+        padding: 40px 20px;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-btn {
+        width: 100%;
+        margin: 8px 0 !important;
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+<!-- Animated Background Elements -->
+<div class="bubble bubble1"></div>
+<div class="bubble bubble2"></div>
+<div class="bubble bubble3"></div>
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <div class="hero-card">
+
+        <div class="hero-label">
+            ✨ Welcome to Your Social Space
+        </div>
+
+        <h1>
+            Share Your <span>Voice.</span><br>
+            Inspire The World.
+        </h1>
+
+        <p>
+            Welcome to Django-Twitter! 🚀
+            A place where your thoughts, ideas and moments
+            become conversations.
+            Connect, share and express yourself.
+        </p>
+
+        <div class="mt-4">
+
+            <a href="{% url 'tweet_list' %}"
+               class="btn btn-primary btn-lg hero-btn">
+                Explore Tweets →
+            </a>
+
+            <a href="{% url 'tweet_create' %}"
+               class="btn btn-outline-light btn-lg hero-btn ms-2">
+                ✍ Create Tweet
+            </a>
+
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <span>✦</span> Share Ideas
+            </div>
+
+            <div class="feature">
+                <span>♡</span> Express Yourself
+            </div>
+
+            <div class="feature">
+                <span>✧</span> Connect & Inspire
+            </div>
+
+        </div>
 
     </div>
 
-</div>
+</section>
 
 {% endblock content %}

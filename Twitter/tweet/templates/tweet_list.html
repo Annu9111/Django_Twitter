@@ -2,84 +2,223 @@
 {% extends "layout.html" %}
 
 {% block title %}
-    All Tweets
+    Explore Tweets | Tweetbar
 {% endblock title %}
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4 mt-4">
-    <h2>All Tweets</h2>
+<style>
+    .tweet-section {
+        padding: 45px 15px;
+    }
 
-    <a href="{% url 'tweet_create' %}" class="btn btn-primary">
-        + Create Tweet
-    </a>
-</div>
+    .tweet-heading {
+        font-size: 2.8rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #fff, #a78bfa, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 
-<div class="row">
+    .tweet-card {
+        position: relative;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 22px;
+        overflow: hidden;
+        backdrop-filter: blur(15px);
+        transition: all 0.35s ease;
+        height: 100%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
 
-    {% for tweet in tweets %}
+    .tweet-card:hover {
+        transform: translateY(-10px);
+        border-color: #a78bfa;
+        box-shadow: 0 15px 40px rgba(139,92,246,0.25);
+    }
 
-    <div class="col-md-6 col-lg-4 mb-4">
+    .tweet-card-body {
+        padding: 24px;
+    }
 
-        <div class="card h-100 shadow-sm">
+    .user-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        font-weight: bold;
+        background: linear-gradient(135deg,#6366f1,#ec4899);
+        color: white;
+    }
 
-            <div class="card-body">
+    .tweet-photo {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin-top: 18px;
+        transition: transform 0.4s ease;
+    }
 
-                <!-- Username -->
-                <h5 class="card-title">
-                    {{ tweet.user.username }}
-                </h5>
+    .tweet-card:hover .tweet-photo {
+        transform: scale(1.025);
+    }
 
-                <!-- Tweet Text -->
-                <div class="card-text mb-3">
-                    {{ tweet.text|safe }}
+    .tweet-content {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #e2e8f0;
+        margin-top: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .tweet-date {
+        color: #a1a1aa;
+        font-size: 13px;
+        margin-top: 18px;
+    }
+
+    .tweet-actions {
+        display: flex;
+        gap: 12px;
+        border-top: 1px solid rgba(255,255,255,0.12);
+        padding-top: 18px;
+        margin-top: 18px;
+    }
+
+    .create-btn {
+        border: none;
+        border-radius: 30px;
+        padding: 13px 25px;
+        color: white;
+        font-weight: 600;
+        background: linear-gradient(135deg,#6366f1,#c026d3);
+        transition: 0.3s;
+    }
+
+    .create-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(192,38,211,0.35);
+        color: white;
+    }
+
+    .empty-box {
+        padding: 65px 20px;
+        text-align: center;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 25px;
+    }
+</style>
+
+<div class="tweet-section">
+
+    <div class="d-flex justify-content-between align-items-center mb-5 flex-wrap gap-3">
+
+        <div>
+            <h1 class="tweet-heading">Explore Tweets ✨</h1>
+            <p class="text-secondary">Discover thoughts, stories and creativity.</p>
+        </div>
+
+        <a href="{% url 'tweet_create' %}" class="btn create-btn">
+            ✍️ Create a Tweet
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for tweet in tweets %}
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="tweet-card">
+
+                <div class="tweet-card-body">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="user-avatar">
+                            {{ tweet.user.username|first|upper }}
+                        </div>
+
+                        <div>
+                            <h5 class="mb-0 fw-bold text-white">
+                                {{ tweet.user.username }}
+                            </h5>
+
+                            <small class="text-secondary">
+                                Community member
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="tweet-content">
+                        {{ tweet.text|safe }}
+                    </div>
+
+                    {% if tweet.photo %}
+
+                    <img src="{{ tweet.photo.url }}"
+                         class="tweet-photo"
+                         alt="Tweet image">
+
+                    {% endif %}
+
+                    <div class="tweet-date">
+                        🕒 {{ tweet.created_at|date:"M d, Y • h:i A" }}
+                    </div>
+
+                    <div class="tweet-actions">
+
+                        <a href="{% url 'tweet_edit' tweet.id %}"
+                           class="btn btn-outline-warning btn-sm px-3">
+                            ✏️ Edit
+                        </a>
+
+                        <a href="{% url 'tweet_delete' tweet.id %}"
+                           class="btn btn-outline-danger btn-sm px-3">
+                            🗑️ Delete
+                        </a>
+
+                    </div>
+
                 </div>
 
-                <!-- Tweet Image -->
-                {% if tweet.photo %}
-                    <img src="{{ tweet.photo.url }}"
-                         class="img-fluid rounded mb-3"
-                         alt="Tweet Image"
-                         style="width: 100%; max-height: 350px; object-fit: cover;">
-                {% endif %}
+            </div>
 
-                <!-- Created Date -->
-                <small class="text-secondary">
-                    {{ tweet.created_at|date:"M d, Y, h:i A" }}
-                </small>
+        </div>
 
-                <hr>
+        {% empty %}
 
-                <!-- Edit and Delete -->
-                <a href="{% url 'tweet_edit' tweet.id %}"
-                   class="btn btn-outline-warning btn-sm">
-                    Edit
-                </a>
+        <div class="col-12">
 
-                <a href="{% url 'tweet_delete' tweet.id %}"
-                   class="btn btn-outline-danger btn-sm">
-                    Delete
+            <div class="empty-box">
+
+                <h1>🌌</h1>
+
+                <h3 class="text-white">Your feed is waiting!</h3>
+
+                <p class="text-secondary">
+                    Be the first to share something amazing.
+                </p>
+
+                <a href="{% url 'tweet_create' %}" class="btn create-btn mt-3">
+                    Create Your First Tweet
                 </a>
 
             </div>
 
         </div>
 
+        {% endfor %}
+
     </div>
-
-    {% empty %}
-
-    <div class="col-12 text-center mt-5">
-        <h4>No tweets yet!</h4>
-
-        <p>Be the first person to create a tweet.</p>
-
-        <a href="{% url 'tweet_create' %}" class="btn btn-primary">
-            Create Your First Tweet
-        </a>
-    </div>
-
-    {% endfor %}
 
 </div>
 
